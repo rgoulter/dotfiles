@@ -6,6 +6,7 @@
 }: let
   configSymlinksLib = import ./lib/configSymlinks.nix {inherit pkgs;};
   ensureClonedLib = import ./lib/ensureCloned.nix {inherit config lib pkgs;};
+  agentSandboxRoots = import ./lib/agentSandboxRoots.nix {inherit lib;} config.home.homeDirectory;
 
   # Agent Skills (https://agentskills.io) — deploy ./agents/skills/<name>/ to
   # ~/.agents/skills/<name>/ (Grok, pi, Claude Code compat, etc.).
@@ -107,6 +108,8 @@ in {
     // {
       ".local/bin/agent-plain".source = ./bin/agent-plain;
       ".local/bin/agent-plain".executable = true;
+      ".local/bin/agent-run".source = ./bin/agent-run;
+      ".local/bin/agent-run".executable = true;
     };
 
   xdg.configFile = lib.mkMerge [
@@ -114,6 +117,9 @@ in {
     {
       # Managed as a real file in themes.nix so Zellij can hot-reload it.
       "zellij/config.kdl".enable = false;
+
+      # Read by agent-run.
+      "agent-sandbox/roots".text = agentSandboxRoots.rendered;
     }
   ];
 

@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# Run a coding agent non-interactively inside its native sandbox.
+#
+# Usage: agent-run <copilot|codex> PROMPT [extra agent args...]
+#
+# Runs from the current directory.
+# Reads and edits under the roots in ~/.config/agent-sandbox/roots need no
+# approval. A request that would prompt is denied, since there is nobody to
+# answer. git push, sudo, nixos-rebuild and mutating gh are denied for the
+# caller to run on the host after approval.
+#
+# Set AGENT_SANDBOX_ROOTS to read a different roots file.
+
+set -euo pipefail
+
+usage() {
+  echo "usage: agent-run <copilot|codex> PROMPT [extra agent args...]" >&2
+  exit 2
+}
+
+[ $# -ge 2 ] || usage
+tool=$1
+prompt=$2
+shift 2
+
+for arg in "$@"; do
+  case "$arg" in
+    --yolo | --allow-all | --allow-all-tools | --allow-all-paths | --allow-all-urls | \
+      --dangerously-bypass-approvals-and-sandbox | --sandbox=danger-full-access)
+      echo "agent-run: refusing $arg" >&2
+      exit 2
+      ;;
+  esac
+done
+
+roots_file=${AGENT_SANDBOX_ROOTS:-${XDG_CONFIG_HOME:-$HOME/.config}/agent-sandbox/roots}
+
+workspace_roots() {
+  [ -r "$roots_file" ] || {
+    echo "agent-run: cannot read $roots_file" >&2
+    exit 1
+  }
+  while read -r kind path; do
+    [ "$kind" = workspace ] && printf '%s\n' "$path"
+  done <"$roots_file"
+}
+
+run_copilot() {
+  local args=(-p "$prompt" --silent --trust-folder --sandbox)
+  local root
+  while IFS= read -r root; do
+    args+=(--add-dir "$root")
+  done < <(workspace_roots)
+
+  args+=(--allow-tool=read --allow-tool=write --allow-tool=shell)
+
+  # gh is denied per subcommand; allowing shell(gh pr) would also allow merge.
+  local denied=(
+    'shell(git push)'
+    'shell(sudo)'
+    'shell(nixos-rebuild)'
+    'shell(gh api)'
+    'shell(gh auth)'
+    'shell(gh pr create)' 'shell(gh pr merge)' 'shell(gh pr close)'
+    'shell(gh pr reopen)' 'shell(gh pr comment)' 'shell(gh pr edit)'
+    'shell(gh pr review)' 'shell(gh pr ready)' 'shell(gh pr lock)'
+    'shell(gh issue create)' 'shell(gh issue close)' 'shell(gh issue reopen)'
+    'shell(gh issue comment)' 'shell(gh issue edit)' 'shell(gh issue delete)'
+    'shell(gh issue lock)' 'shell(gh issue pin)' 'shell(gh issue transfer)'
+    'shell(gh release)' 'shell(gh gist)' 'shell(gh label)'
+    'shell(gh secret)' 'shell(gh variable)' 'shell(gh ruleset)'
+    'shell(gh repo create)' 'shell(gh repo delete)' 'shell(gh repo edit)'
+    'shell(gh repo fork)' 'shell(gh repo rename)' 'shell(gh repo archive)'
+    'shell(gh repo sync)'
+    'shell(gh workflow run)' 'shell(gh workflow enable)' 'shell(gh workflow disable)'
+    'shell(gh run rerun)' 'shell(gh run cancel)' 'shell(gh run delete)'
+  )
+  local rule
+  for rule in "${denied[@]}"; do
+    args+=("--deny-tool=$rule")
+  done
+
+  exec copilot "${args[@]}" "$@"
+}
+
+# network_access=false and the sandbox's no-new-privileges cover git push,
+# gh writes and sudo; Codex has no per-command deny flag.
+run_codex() {
+  exec codex exec \
+    --profile headless \
+    --sandbox workspace-write \
+    -c approval_policy='"never"' \
+    "$@" \
+    "$prompt"
+}
+
+case "$tool" in
+  copilot) run_copilot "$@" ;;
+  codex) run_codex "$@" ;;
+  *) usage ;;
+esac
