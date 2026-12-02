@@ -1,0 +1,16 @@
+# Writable roots for headless coding agents (Copilot, Codex via agent-run).
+# One "<kind> <path>" per line; @HOME@ is substituted per machine.
+#
+# workspace: project trees.
+#   agent-run passes each one to Copilot as --add-dir.
+# cache: tool caches, writable from sandboxed commands only.
+#   Do not add ~/.config or ~/.local/share; auth tokens live there.
+
+workspace @HOME@/github
+workspace @HOME@/org-agentic
+workspace @HOME@/tmp
+workspace @HOME@/playground
+
+# Covers ~/.cache/nix, ~/.cache/gh and ~/.cache/prek.
+cache @HOME@/.cache
+cache @HOME@/.cargo

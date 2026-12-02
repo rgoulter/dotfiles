@@ -6,6 +6,7 @@
 }: let
   configSymlinksLib = import ./lib/configSymlinks.nix {inherit pkgs;};
   ensureClonedLib = import ./lib/ensureCloned.nix {inherit config lib pkgs;};
+  agentSandboxRoots = import ./lib/agentSandboxRoots.nix {inherit lib;} config.home.homeDirectory;
 
   # Agent Skills (https://agentskills.io) — deploy ./agents/skills/<name>/ to
   # ~/.agents/skills/<name>/ (Grok, pi, Claude Code compat, etc.).
@@ -83,10 +84,14 @@
   };
 in {
   imports = [
+    ./codex.nix
+    ./copilot.nix
     ./grok.nix
     ./themes.nix
   ];
 
+  dotfiles.codexHeadless.enable = true;
+  dotfiles.copilotSandbox.enable = true;
   dotfiles.grok.enable = true;
   dotfiles.themes.enable = true;
 
@@ -103,6 +108,13 @@ in {
     // {
       ".local/bin/agent-plain".source = ./bin/agent-plain;
       ".local/bin/agent-plain".executable = true;
+      ".local/bin/agent-run".source = ./bin/agent-run;
+      ".local/bin/agent-run".executable = true;
+
+      # Global instructions for each agent.
+      # Muse documents no global instructions path, so it is not linked.
+      ".codex/AGENTS.md".source = ./agents/WORKSTATION.md;
+      ".copilot/copilot-instructions.md".source = ./agents/WORKSTATION.md;
     };
 
   xdg.configFile = lib.mkMerge [
@@ -110,6 +122,9 @@ in {
     {
       # Managed as a real file in themes.nix so Zellij can hot-reload it.
       "zellij/config.kdl".enable = false;
+
+      # Read by agent-run.
+      "agent-sandbox/roots".text = agentSandboxRoots.rendered;
     }
   ];
 
