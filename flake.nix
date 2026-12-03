@@ -106,18 +106,18 @@
         };
 
         lib = {
-          configSymlinks = import ./lib/configSymlinks.nix;
+          configSymlinks = import ./home/lib/configSymlinks.nix;
         };
 
         homeManagerModules = {
           default = self.homeManagerModules.dotfiles;
-          dotfiles = import ./dotfiles.nix;
+          dotfiles = import ./home;
         };
 
         # Alias for flakes (e.g. my-nixos-config) that import this as a NixOS module.
         nixosModules = {
           default = self.homeManagerModules.dotfiles;
-          dotfiles = import ./dotfiles.nix;
+          dotfiles = import ./home;
         };
       };
 

@@ -7,9 +7,9 @@
   cfg = config.dotfiles.grok;
   home = config.home.homeDirectory;
   sandboxToml =
-    builtins.replaceStrings ["@HOME@"] [home] (builtins.readFile ./home/files/grok/sandbox.toml);
+    builtins.replaceStrings ["@HOME@"] [home] (builtins.readFile ./files/grok/sandbox.toml);
   sandboxTomlFile = pkgs.writeText "grok-sandbox.toml" sandboxToml;
-  configTomlFile = pkgs.writeText "grok-config.toml" (builtins.readFile ./home/files/grok/config.toml);
+  configTomlFile = pkgs.writeText "grok-config.toml" (builtins.readFile ./files/grok/config.toml);
 in {
   options.dotfiles.grok = {
     enable = lib.mkEnableOption "Grok CLI config and sandbox profile";

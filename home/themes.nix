@@ -5,7 +5,7 @@
   ...
 }: let
   cfg = config.dotfiles.themes;
-  zellijConfig = ./home/files/zellij/config.kdl;
+  zellijConfig = ./files/zellij/config.kdl;
 in {
   options.dotfiles.themes = {
     enable = lib.mkEnableOption "OS-driven Gruvbox theme sync for Kitty, Ghostty, Zellij, Helix, and pi";
@@ -13,9 +13,9 @@ in {
 
   config = lib.mkIf cfg.enable {
     # pi-coding-agent: ANSI themes inherit Kitty palette; extension polls OS appearance.
-    home.file.".pi/agent/themes/ansi-dark.json".source = ./home/files/pi/agent/themes/ansi-dark.json;
-    home.file.".pi/agent/themes/ansi-light.json".source = ./home/files/pi/agent/themes/ansi-light.json;
-    home.file.".pi/agent/extensions/system-theme.ts".source = ./home/files/pi/agent/extensions/system-theme.ts;
+    home.file.".pi/agent/themes/ansi-dark.json".source = ./files/pi/agent/themes/ansi-dark.json;
+    home.file.".pi/agent/themes/ansi-light.json".source = ./files/pi/agent/themes/ansi-light.json;
+    home.file.".pi/agent/extensions/system-theme.ts".source = ./files/pi/agent/extensions/system-theme.ts;
 
     # Zellij ignores inotify events on symlinked configs, so install a real file.
     home.activation.installZellijConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
