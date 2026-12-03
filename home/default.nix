@@ -7,12 +7,12 @@
   configSymlinksLib = import ./lib/configSymlinks.nix {inherit pkgs;};
   ensureClonedLib = import ./lib/ensureCloned.nix {inherit config lib pkgs;};
 
-  # Agent Skills (https://agentskills.io) — deploy ./home/files/agents/skills/<name>/ to
+  # Agent Skills (https://agentskills.io) — deploy ./files/agents/skills/<name>/ to
   # ~/.agents/skills/<name>/ (Grok, pi, Claude Code compat, etc.).
   # Nix flakes only see git-tracked paths: git add new skill dirs before build.
   agentSkills = import ./lib/agentSkills.nix {
     inherit lib;
-    skillsDir = ./home/files/agents/skills;
+    skillsDir = ./files/agents/skills;
   };
 
   # home-relative dest = git repo url
@@ -24,7 +24,7 @@
 
   # List of dotfiles where the path to link under
   # ~/.config/ matches the path in the dotfiles repo.
-  # e.g. ~/.config/alacritty/alacritty.yml matches ./home/files/alacritty/alacritty.yml.
+  # e.g. ~/.config/alacritty/alacritty.yml matches ./files/alacritty/alacritty.yml.
   simpleConfigFilesToLinkList = [
     "alacritty/alacritty.yml"
     "chemacs/profile"
@@ -79,7 +79,7 @@
       simpleConfigFilesToLinkList
       simpleHomeFilesToLinkList
       ;
-    symlinkFromDir = ./home/files;
+    symlinkFromDir = ./files;
   };
 in {
   imports = [
@@ -101,7 +101,7 @@ in {
     symlinkedConfig.home.file
     // agentSkills
     // {
-      ".local/bin/agent-plain".source = ./home/files/bin/agent-plain;
+      ".local/bin/agent-plain".source = ./files/bin/agent-plain;
       ".local/bin/agent-plain".executable = true;
     };
 
