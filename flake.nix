@@ -42,66 +42,9 @@
 
       flake = {
         homeConfigurations = {
-          "richard.goulter-aarch64-macos" = let
-            system = "aarch64-darwin";
-            pkgs = nixpkgs.legacyPackages.${system};
-          in
-            home-manager.lib.homeManagerConfiguration {
-              inherit pkgs;
-
-              modules = [
-                self.homeManagerModules.dotfiles
-                {
-                  home = {
-                    username = "richard.goulter";
-                    homeDirectory = "/Users/richard.goulter";
-                    stateVersion = "22.05";
-                  };
-                  programs.home-manager.enable = true;
-                }
-              ];
-            };
-
-          "richardgoulter-x86_64-darwin" = let
-            system = "x86_64-darwin";
-            pkgs = nixpkgs.legacyPackages.${system};
-          in
-            home-manager.lib.homeManagerConfiguration {
-              inherit pkgs;
-
-              modules = [
-                self.homeManagerModules.dotfiles
-                {
-                  home = {
-                    username = "richardgoulter";
-                    homeDirectory = "/Users/richardgoulter";
-                    stateVersion = "22.05";
-                  };
-                  programs.home-manager.enable = true;
-                }
-              ];
-            };
-
-          "rgoulter-x86_64-linux" = let
-            system = "x86_64-linux";
-            pkgs = nixpkgs.legacyPackages.${system};
-          in
-            home-manager.lib.homeManagerConfiguration {
-              inherit pkgs;
-
-              modules = [
-                self.homeManagerModules.dotfiles
-                {
-                  home = {
-                    username = "rgoulter";
-                    homeDirectory = "/home/rgoulter";
-                    stateVersion = "22.05";
-                  };
-                  programs.home-manager.enable = true;
-                }
-              ];
-            };
-
+          "richard.goulter-aarch64-macos" = import ./home/homeConfigurations/richard.goulter-aarch64-macos.nix {inherit inputs self;};
+          "richardgoulter-x86_64-darwin" = import ./home/homeConfigurations/richardgoulter-x86_64-darwin.nix {inherit inputs self;};
+          "rgoulter-x86_64-linux" = import ./home/homeConfigurations/rgoulter-x86_64-linux.nix {inherit inputs self;};
           "richardgoulter-x86_64-macos" = self.homeConfigurations.richardgoulter-x86_64-darwin;
         };
 
