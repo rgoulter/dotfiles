@@ -21,9 +21,9 @@ repo recipes, and skills already listed in the session (deployed copies under
 
 ## Home Manager
 
-Use **`just`** from the repo root (see `justfile`). Managed paths are declared in `dotfiles.nix` (and `grok.nix` / `themes.nix` where noted).
+Use **`just`** from the repo root (see `justfile`). Managed paths are declared in `home/default.nix` (and `home/grok.nix` / `home/themes.nix` where noted).
 
-Home Manager **builds** a home configuration and, on switch, **installs symlinks and managed files** under `~/`. Editing files in this repo does not change what apps read until you apply — e.g. `doom/config.el` here is not live at `~/.config/doom/` until switch runs.
+Home Manager **builds** a home configuration and, on switch, **installs symlinks and managed files** under `~/`. Editing files in this repo does not change what apps read until you apply — e.g. `home/files/doom/config.el` here is not live at `~/.config/doom/` until switch runs.
 
 **After editing dotfiles, verify with a build** (does not change the live system):
 
@@ -38,7 +38,7 @@ This runs `home-manager build --flake .#${USER}-${system}` and checks the config
 
 This flake's source is the git tree. **New or edited paths are invisible to `just build` until they are at least staged** (`git add`). If build fails with "not tracked by Git", stage the paths (or commit them) and rebuild.
 
-The same applies to new files under `agents/skills/` referenced from `dotfiles.nix`.
+The same applies to new files under `home/files/agents/skills/` referenced from `home/default.nix`.
 
 **Apply changes** (makes the built config live — rewrites symlinks and managed files under `~/`):
 
@@ -63,45 +63,45 @@ Day-to-day Emacs is **Doom Emacs**, launched via **Chemacs2**.
 | What | Path |
 | --- | --- |
 | Doom install (not in this repo) | `~/doom-emacs` |
-| `$DOOMDIR` (symlinked from repo) | `~/.config/doom/` → `doom/` |
-| Chemacs profile selector | `~/.emacs-profile` → `chemacs/profile` (default: `doom`) |
-| Chemacs profiles | `chemacs/profiles.el` |
-| Machine-local Emacs Lisp | `~/.config/doom/local.el` (not tracked; see `local.el.template`) |
+| `$DOOMDIR` (symlinked from repo) | `~/.config/doom/` → `home/files/doom/` |
+| Chemacs profile selector | `~/.emacs-profile` → `home/files/chemacs/profile` (default: `doom`) |
+| Chemacs profiles | `home/files/chemacs/profiles.el` |
+| Machine-local Emacs Lisp | `~/.config/doom/local.el` (not tracked; see `home/files/local.el.template`) |
 
 Tracked Doom files (via `just switch` → `~/.config/doom/`):
 
-- `doom/init.el` — enabled modules (`doom sync` after changes)
-- `doom/packages.el` — extra packages (`doom sync` after changes)
-- `doom/config.el` — private config (`use-package!`, `after!`, `map!`, etc.)
-- `doom/lisp/*.el` — local libraries (e.g. `ffmpeg-device.el`)
+- `home/files/doom/init.el` — enabled modules (`doom sync` after changes)
+- `home/files/doom/packages.el` — extra packages (`doom sync` after changes)
+- `home/files/doom/config.el` — private config (`use-package!`, `after!`, `map!`, etc.)
+- `home/files/doom/lisp/*.el` — local libraries (e.g. `ffmpeg-device.el`)
 
-A legacy **straight.el** profile still exists as Chemacs `"default"` (`emacs-rgoulter/`), but treat **Doom** as the canonical Emacs setup unless asked otherwise.
+A legacy **straight.el** profile still exists as Chemacs `"default"` (`home/files/emacs-rgoulter/`), but treat **Doom** as the canonical Emacs setup unless asked otherwise.
 
-### Doom conventions in `doom/config.el`
+### Doom conventions in `home/files/doom/config.el`
 
 - Prefer **`use-package!`** for packages you own (hooks, keys, defer) — see `blamer`, `copilot`, `ranger`.
 - Use **`after!`** for post-load tweaks to Doom modules; keep **`after!` blocks in alphabetical order** at the end of the file.
 - Use **`use-package!`** for extra packages from `packages.el` (especially when they need `:commands` autoloads or keybindings at startup).
 - Wrap package-specific settings in `after!` / `use-package!` so Doom loads them in the right order.
-- After changing `doom/packages.el` or `doom/init.el`, also run **`doom sync`** in `~/doom-emacs`.
+- After changing `home/files/doom/packages.el` or `home/files/doom/init.el`, also run **`doom sync`** in `~/doom-emacs`.
 - A running Emacs session may need `M-x doom/reload` to pick up `config.el` / `lisp/` keybinding changes after switch.
 
 ### AI agents in Emacs
 
-Grok Build is first-class in **agent-shell** (`agent-shell-xai`; `agent-shell-xai-start-grok`). Wired from `doom/config.el` with `use-package! agent-shell` (no preferred agent). Leader keys under `SPC o l`: picker `a`, Claude `c`, Codex `x`, Cursor `u`, Grok `g`, Pi `p`. Only `(package! agent-shell)` is needed in `packages.el`; straight installs `acp` and `shell-maker` as dependencies. Builtin agents need their ACP CLIs on PATH (`grok` for Grok Build).
+Grok Build is first-class in **agent-shell** (`agent-shell-xai`; `agent-shell-xai-start-grok`). Wired from `home/files/doom/config.el` with `use-package! agent-shell` (no preferred agent). Leader keys under `SPC o l`: picker `a`, Claude `c`, Codex `x`, Cursor `u`, Grok `g`, Pi `p`. Only `(package! agent-shell)` is needed in `packages.el`; straight installs `acp` and `shell-maker` as dependencies. Builtin agents need their ACP CLIs on PATH (`grok` for Grok Build).
 
-**Sandboxed `gh`:** Grok tool shells cannot use the macOS Keychain. `doom/lisp/agent-shell-xai-gh.el` injects `GH_TOKEN` / `GITHUB_TOKEN` from password-store (`token/gh` by default) when the Grok ACP client starts. Override with `+agent-shell-xai-gh-token` or `+agent-shell-xai-gh-pass-entry` in `local.el` (see `local.el.template`). Also grant `~/.config/gh` write in `grok/sandbox.toml` for file-based auth.
+**Sandboxed `gh`:** Grok tool shells cannot use the macOS Keychain. `home/files/doom/lisp/agent-shell-xai-gh.el` injects `GH_TOKEN` / `GITHUB_TOKEN` from password-store (`token/gh` by default) when the Grok ACP client starts. Override with `+agent-shell-xai-gh-token` or `+agent-shell-xai-gh-pass-entry` in `local.el` (see `home/files/local.el.template`). Also grant `~/.config/gh` write in `home/files/grok/sandbox.toml` for file-based auth.
 
 ## Other layout notes
 
-- **Shell**: fish — `fish/`
-- **Grok CLI config**: `grok/config.toml` and `grok/sandbox.toml` → `~/.grok/` (via `grok.nix`)
-- **Pi agent assets**: `pi/agent/` (themes/extensions; separate from Doom)
-- **Nix module entrypoint**: `dotfiles.nix` exports `homeManagerModules.dotfiles`
-- **Agent skills**: `agents/skills/` → `~/.agents/skills/` via Home Manager (cross-runtime; see [Agent Skills](https://agentskills.io))
+- **Shell**: fish — `home/files/fish/`
+- **Grok CLI config**: `home/files/grok/config.toml` and `home/files/grok/sandbox.toml` → `~/.grok/` (via `home/grok.nix`)
+- **Pi agent assets**: `home/files/pi/agent/` (themes/extensions; separate from Doom)
+- **Nix module entrypoint**: `home/default.nix` exports `homeManagerModules.dotfiles`
+- **Agent skills**: `home/files/agents/skills/` → `~/.agents/skills/` via Home Manager (cross-runtime; see [Agent Skills](https://agentskills.io))
 
 When editing config, match existing style in the target file. Keep changes focused; do not refactor unrelated dotfiles.
 
 ## Git and pull requests
 
-For commit and PR conventions across Richard's repositories, follow the user-scope **`git-workflow`** skill (`agents/skills/git-workflow/`, deployed to `~/.agents/skills/git-workflow/`). Summary: organised atomic commits; smaller focused PRs; amend or squash fixups instead of chains of "fixed …" commits.
+For commit and PR conventions across Richard's repositories, follow the user-scope **`git-workflow`** skill (`home/files/agents/skills/git-workflow/`, deployed to `~/.agents/skills/git-workflow/`). Summary: organised atomic commits; smaller focused PRs; amend or squash fixups instead of chains of "fixed …" commits.
