@@ -43,9 +43,7 @@
       flake = {
         homeConfigurations = {
           "richard.goulter-aarch64-macos" = import ./home/homeConfigurations/richard.goulter-aarch64-macos.nix {inherit inputs self;};
-          "richardgoulter-x86_64-darwin" = import ./home/homeConfigurations/richardgoulter-x86_64-darwin.nix {inherit inputs self;};
           "rgoulter-x86_64-linux" = import ./home/homeConfigurations/rgoulter-x86_64-linux.nix {inherit inputs self;};
-          "richardgoulter-x86_64-macos" = self.homeConfigurations.richardgoulter-x86_64-darwin;
         };
 
         lib = {
