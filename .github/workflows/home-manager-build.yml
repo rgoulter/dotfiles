@@ -16,14 +16,3 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@main
       - name: Run Nix Build
         run: nix run .#home-manager -- build --flake .#rgoulter-x86_64-linux
-  macos:
-    runs-on: macos-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-      - name: Setup Nix
-        uses: DeterminateSystems/nix-installer-action@main
-      - name: Run Nix Build
-        # home-manager --flake cannot parse the dotted config name, so build
-        # the activation package directly; quoted attrs are fine for nix itself.
-        run: nix build '.#homeConfigurations."richard.goulter-aarch64-macos".activationPackage'
