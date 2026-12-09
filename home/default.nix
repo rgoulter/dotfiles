@@ -106,6 +106,11 @@ in {
     // {
       ".local/bin/agent-plain".source = ./files/bin/agent-plain;
       ".local/bin/agent-plain".executable = true;
+
+      # Global instructions for each agent.
+      # Muse documents no global instructions path, so it is not linked.
+      ".codex/AGENTS.md".source = ./files/agents/WORKSTATION.md;
+      ".copilot/copilot-instructions.md".source = ./files/agents/WORKSTATION.md;
     };
 
   xdg.configFile = lib.mkMerge [
