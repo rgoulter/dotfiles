@@ -83,10 +83,12 @@
   };
 in {
   imports = [
+    ./copilot.nix
     ./grok.nix
     ./themes.nix
   ];
 
+  dotfiles.copilotSandbox.enable = true;
   dotfiles.grok.enable = true;
   dotfiles.themes.enable = true;
 
