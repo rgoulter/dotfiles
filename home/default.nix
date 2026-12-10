@@ -83,10 +83,14 @@
   };
 in {
   imports = [
+    ./codex.nix
+    ./copilot.nix
     ./grok.nix
     ./themes.nix
   ];
 
+  dotfiles.codexHeadless.enable = true;
+  dotfiles.copilotSandbox.enable = true;
   dotfiles.grok.enable = true;
   dotfiles.themes.enable = true;
 
