@@ -1,0 +1,16 @@
+# Writable roots for sandboxed coding agents (Copilot, Codex).
+# One "<kind> <path>" per line; @HOME@ is substituted per machine.
+# Parsed by home/lib/agentSandboxRoots.nix; consumed by home/copilot.nix and home/codex.nix.
+#
+# workspace: project trees.
+# cache: tool caches, writable from sandboxed commands only.
+#   Do not add ~/.config or ~/.local/share; auth tokens live there.
+
+workspace @HOME@/github
+workspace @HOME@/org-agentic
+workspace @HOME@/tmp
+workspace @HOME@/playground
+
+# Covers ~/.cache/nix, ~/.cache/gh and ~/.cache/prek.
+cache @HOME@/.cache
+cache @HOME@/.cargo
