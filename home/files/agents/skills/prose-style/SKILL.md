@@ -7,7 +7,7 @@ description: >
   Use when writing or editing a README, Org file, docs, or other prose;
   when the user mentions LLM stench, staccato, aphorisms, semantic line breaks,
   dry or boring writing, or /prose-style.
-  Commit messages follow git-workflow instead.
+  Commit messages follow vcs-workflow instead.
 metadata:
   short-description: "Dry technical prose"
 ---
@@ -17,7 +17,7 @@ metadata:
 For documentation and other user-facing prose
  (README, Org, comments that explain).
 Dry and boring is acceptable.
-Commit messages follow **git-workflow**.
+Commit messages follow **vcs-workflow**.
 
 After a draft, re-read for stacked short sentences, pull-quote lines,
  objects that want, take, or write things,
