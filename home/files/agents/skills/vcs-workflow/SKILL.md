@@ -62,3 +62,15 @@ metadata:
   over one large PR when the work naturally splits.
 - Clear scope and title; no unrelated drive-by changes.
   Don't expand an approved PR - open a follow-up.
+
+### Contribution rules for Richard's repositories
+
+- Put repo-specific coding conventions and contribution requirements in `CONTRIBUTING.md`.
+  Give contributors the actual format, lint, and test commands and explain when hardware checks are needed.
+- AI-assisted contributions are welcome.
+  Open the pull request body with a few sentences written by its human author explaining what they want to change and why.
+  Keep that opening in their words; ask for it if it is missing.
+  AI can help with the change and the rest of the description.
+- Keep commits focused and reviewable.
+  Test the behaviour that changed, make tests readable, and report what ran and what remains unverified.
+- When contributing elsewhere, follow the target repository's contribution and AI-use rules.
