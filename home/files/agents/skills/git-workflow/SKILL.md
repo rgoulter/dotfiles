@@ -23,6 +23,13 @@ metadata:
 
 ## Commits
 
+- **Commit subjects in Richard's repositories:** prefer `<component>: <what changed>`.
+  Name the subsystem or file being changed and use an imperative verb,
+   for example, `usb: cancel pending IN transfers on reset`.
+- **Commit subjects for upstream contributions:** follow the target repository's conventions.
+  Check its contributor guide and recent commits in the area you're changing.
+  If the project has no convention, use component-first when the component is useful context.
+
 - **Organised, atomic commits** — one logical change each.
   Not one commit of everything, and not a new commit per tweak or review comment.
 - **Amend or squash**
