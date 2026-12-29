@@ -68,6 +68,10 @@
 
 (package! agent-shell)
 
+(package! assistant-inbox
+  :recipe (:host github :repo "rgoulter/assistant-inbox"
+           :files ("assistant-inbox.el" "assistant-inbox-lint.el")))
+
 ;; agent-shell companions
 (package! agent-shell-dashboard
   :recipe (:host github :repo "wandersoncferreira/agent-shell-dashboard"))
