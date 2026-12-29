@@ -162,6 +162,17 @@
      'agent-shell
      (bound-and-true-p evil-collection-agent-shell-maps))))
 
+(use-package! assistant-inbox
+  :commands (assistant-inbox)
+  :custom
+  (assistant-inbox-directory "~/org-agentic/assistant-notes/discussions/")
+  (assistant-inbox-user "Richard")
+  (assistant-inbox-state-file
+   (expand-file-name "assistant-inbox/read-state.eld" doom-cache-dir))
+  :init
+  (map! :leader
+        :desc "Assistant inbox" "o l i" #'assistant-inbox))
+
 (use-package! agent-shell-dashboard
   :after agent-shell
   :commands (agent-shell-dashboard)
