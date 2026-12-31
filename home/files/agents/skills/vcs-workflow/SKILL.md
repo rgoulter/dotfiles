@@ -53,6 +53,10 @@ metadata:
 - With multiple remotes, set the repository's `trunk()` alias to the verified upstream default ref
    (for example, `main@upstream`), not the fork default.
   Fetch upstream first and check the resolved ref with `jj log -r 'trunk()'`.
+- Start CLI agents with `agent-run COMMAND ...`. Doom's agent-shell does this automatically.
+  Use `agent-run jj ...` (or `agent-plain jj ...` for captured output)
+  when the agent was not started through the wrapper.
+  These wrappers set the bot's Jujutsu author for the child process, not the user's interactive shell.
 - Fetch and compare the remote bookmark before publishing; use an explicit remote and bookmark.
   The rules on push approval and published history apply to both Git and jj.
 

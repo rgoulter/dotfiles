@@ -125,6 +125,8 @@
   ;; Graphical header shows the agent icon plus two text rows (~5 lines).
   ;; Text mode keeps agent, model, and project on a single header line.
   (agent-shell-header-style 'text)
+  ;; Only agent-shell subprocesses inherit the agent's Jujutsu identity.
+  (agent-shell-command-prefix (list (expand-file-name "~/.local/bin/agent-run")))
   :config
   ;; Sandboxed Grok tools cannot use macOS Keychain for `gh`; inject GH_TOKEN
   ;; from pass (token/gh) when the ACP client starts.  See agent-shell-xai-gh.el

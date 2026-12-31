@@ -2,13 +2,14 @@
 # Plain output for agent-shell and other captured terminals.
 #
 # Grok Build may inject CLICOLOR_FORCE and other color-forcing env vars
-# into tool subprocesses. exec env overrides them for the child command.
+# into tool subprocesses. agent-run supplies the agent identity; env
+# overrides the color settings for the child command.
 #
 # Usage: agent-plain devenv shell -- make test
 
 set -euo pipefail
 
-exec env \
+exec "$(dirname "$0")/agent-run" env \
   -u CLICOLOR_FORCE \
   -u COLORTERM \
   NO_COLOR=1 \
