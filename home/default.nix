@@ -100,6 +100,8 @@ in {
     symlinkedConfig.home.file
     // agentSkills
     // {
+      ".local/bin/agent-run".source = ./files/bin/agent-run;
+      ".local/bin/agent-run".executable = true;
       ".local/bin/agent-plain".source = ./files/bin/agent-plain;
       ".local/bin/agent-plain".executable = true;
     };
