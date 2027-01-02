@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Run an agent or its command with a process-local Jujutsu identity.
+# Compose process-local settings for agent commands.
 set -eu
 
 if [ "$#" -eq 0 ]; then
@@ -7,7 +7,4 @@ if [ "$#" -eq 0 ]; then
   exit 2
 fi
 
-exec env \
-  JJ_USER=rgoulter-bot \
-  JJ_EMAIL=326525579+rgoulter-bot@users.noreply.github.com \
-  "$@"
+exec "$(dirname "$0")/agent-run-jj" "$@"
