@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Exercise both agent wrappers with a disposable Jujutsu repository.
+# Exercise the composable Jujutsu identity wrappers with a disposable Jujutsu repository.
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -27,6 +27,9 @@ bot="rgoulter-bot <326525579+rgoulter-bot@users.noreply.github.com>"
 
 jj new --message interactive
 test "$(author)" = "$interactive"
+
+"$bin/agent-run-jj" jj new --message agent-run-jj
+test "$(author)" = "$bot"
 
 "$bin/agent-run" jj new --message agent-run
 test "$(author)" = "$bot"
