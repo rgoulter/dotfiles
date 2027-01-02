@@ -48,10 +48,9 @@
 ;; Use system's TLDR cache
 ;; (setq tldr-directory-path "~/.tldr/cache")
 
-;; Grok Build (agent-shell-xai): GH_TOKEN for sandboxed `gh` (Keychain blocked).
-;; Default reads pass entry token/gh via +agent-shell-xai-gh-setup in config.el.
-;; (setq +agent-shell-xai-gh-pass-entry "token/gh") ; default; nil to disable pass
-;; (setq +agent-shell-xai-gh-token "github_pat_...") ; bypass pass lookup
+;; All agent-shell clients use agent-run-gh to scope GitHub auth.
+;; To override the bot's password-store entry before launch:
+;; (setenv "AGENT_RUN_GH_PASS_ENTRY" "pat/github/rgoulter-bot")
 ;; Extra env for the Grok ACP process (list of "KEY=value" strings):
 ;; (setq agent-shell-xai-environment '("MY_VAR=value"))
 
