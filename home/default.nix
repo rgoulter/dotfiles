@@ -33,7 +33,6 @@
     "direnv/direnv.toml"
     "doom/config.el"
     "doom/init.el"
-    "doom/lisp/agent-shell-xai-gh.el"
     "doom/lisp/ffmpeg-device.el"
     "doom/packages.el"
     "emacs-rgoulter/init.el"
@@ -104,6 +103,8 @@ in {
       ".local/bin/agent-run".executable = true;
       ".local/bin/agent-run-jj".source = ./files/bin/agent-run-jj;
       ".local/bin/agent-run-jj".executable = true;
+      ".local/bin/agent-run-gh".source = ./files/bin/agent-run-gh;
+      ".local/bin/agent-run-gh".executable = true;
       ".local/bin/agent-plain".source = ./files/bin/agent-plain;
       ".local/bin/agent-plain".executable = true;
     };

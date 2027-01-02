@@ -9,6 +9,8 @@ trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 
 export JJ_CONFIG="$tmp/jj.toml"
 unset JJ_USER JJ_EMAIL
+# Avoid reading real credentials when testing the composed launcher.
+export AGENT_RUN_GH_TOKEN=synthetic-token
 cat >"$JJ_CONFIG" <<'CONFIG'
 [user]
 name = "Interactive Test"

@@ -90,7 +90,11 @@ A legacy **straight.el** profile still exists as Chemacs `"default"` (`home/file
 
 Grok Build is first-class in **agent-shell** (`agent-shell-xai`; `agent-shell-xai-start-grok`). Wired from `home/files/doom/config.el` with `use-package! agent-shell` (no preferred agent). Leader keys under `SPC o l`: picker `a`, Claude `c`, Codex `x`, Cursor `u`, Grok `g`, Pi `p`. Only `(package! agent-shell)` is needed in `packages.el`; straight installs `acp` and `shell-maker` as dependencies. Builtin agents need their ACP CLIs on PATH (`grok` for Grok Build).
 
-**Sandboxed `gh`:** Grok tool shells cannot use the macOS Keychain. `home/files/doom/lisp/agent-shell-xai-gh.el` injects `GH_TOKEN` / `GITHUB_TOKEN` from password-store (`token/gh` by default) when the Grok ACP client starts. Override with `+agent-shell-xai-gh-token` or `+agent-shell-xai-gh-pass-entry` in `local.el` (see `home/files/local.el.template`). Also grant `~/.config/gh` write in `home/files/grok/sandbox.toml` for file-based auth.
+**Sandboxed `gh`:** CLI and Doom agent-shell launches use `agent-run`, which chains `agent-run-jj` and `agent-run-gh`.
+The GH wrapper reads the bot token from `pass` (default `pat/github/rgoulter-bot`) and exports `GH_TOKEN` and `GITHUB_TOKEN` only for the child process.
+Override the password-store entry with `AGENT_RUN_GH_PASS_ENTRY`, or inject an explicit bot token using `AGENT_RUN_GH_TOKEN`.
+The wrapper fails if the token is unavailable, rather than falling back to personal auth; use `agent-run-jj` for a local-only command.
+This scopes `gh` authentication, not SSH Git pushes.
 
 ## Other layout notes
 
